@@ -1,0 +1,417 @@
+---
+// ─────────────────────────────────────────────────────────────
+//  MAQUETTE proposée à Pierr'Environnement (prospect, paysagiste à Blendecques).
+//  Page non référencée (noindex, hors sitemap), avec un bandeau
+//  qui indique clairement qu'il s'agit d'un aperçu réalisé par DOLSTA.
+//  Numéro de téléphone volontairement masqué (seuls les 3 premiers chiffres),
+//  adresse réduite à la commune : les vraies coordonnées seront ajoutées à la mise en ligne.
+//  Pas encore de photos du client : visuels graphiques à remplacer par ses photos de chantier.
+// ─────────────────────────────────────────────────────────────
+import '@fontsource/outfit/latin-500.css';
+import '@fontsource/outfit/latin-600.css';
+import '@fontsource/outfit/latin-700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+
+const proposition = '/proposition/pierr-environnement';
+
+const leaf = 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10ZM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12';
+const arrow = 'M7 17 17 7M8 7h9v9';
+const check = 'M20 6 9 17l-5-5';
+const star = 'M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z';
+
+const services = [
+  { title: 'Création & aménagement', text: 'Conception de jardins, massifs, plantations et aménagements paysagers sur mesure.', icon: 'M12 22v-7M12 15c-3 0-5-2-5-5 3 0 5 2 5 5Zm0 0c3 0 5-2 5-5-3 0-5 2-5 5ZM12 10V2' },
+  { title: 'Entretien du jardin', text: 'Tonte, désherbage, débroussaillage et suivi régulier de vos espaces verts.', icon: 'M3 21h18M6 21V10l6-6 6 6v11M10 21v-5h4v5' },
+  { title: 'Taille de haies & arbustes', text: 'Taille nette et régulière de vos haies, cyprès et arbustes, déchets évacués.', icon: 'M6 3l12 12M6 15 18 3M6 3a3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6' },
+  { title: 'Gazon', text: 'Pose de gazon en rouleau (placage), semis et rénovation de pelouse.', icon: 'M2 20h20M5 20c0-4 1-8 2-10M9 20c0-5 1-9 3-12M14 20c0-4 1-7 3-9M18 20c0-3 1-5 2-6' },
+  { title: 'Abattage & élagage', text: "Abattage d'arbres et de haies, élagage en toute sécurité.", icon: 'M12 22v-6M8 16h8l-4-14-4 14ZM6 22h12' },
+  { title: 'Allées, pierre & résine', text: "Aménagement d'allées, moquette de pierre, revêtements résine et petite maçonnerie paysagère.", icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
+];
+const assurances = [
+  { title: 'Devis gratuit', text: 'Visite et chiffrage sans engagement', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M9 15l2 2 4-4' },
+  { title: '4,9/5 sur Google', text: '55 avis clients', icon: star },
+  { title: 'Depuis 2020', text: 'Entreprise locale, à Blendecques', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z' },
+  { title: 'Particuliers & pros', text: 'Jardins, copropriétés, entreprises', icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8' },
+];
+const steps = [
+  { title: 'Vous nous contactez', text: 'Par téléphone ou via le formulaire, en quelques mots.' },
+  { title: 'Visite & devis gratuit', text: 'Pierre passe voir votre extérieur et vous envoie un devis clair.' },
+  { title: 'Réalisation', text: 'Travaux réalisés avec soin, chantier rendu propre.' },
+  { title: 'Suivi & entretien', text: "Un contrat d'entretien si vous le souhaitez, toute l'année." },
+];
+const reviews = [
+  { name: 'David C.', date: 'juin 2026', text: 'Excellente entreprise, les gars au top, super minutieux, travail propre, pro et supers sympas. Rapport qualité-prix plus que bien !' },
+  { name: 'Candice G.', date: 'juin 2026', text: 'Très bonne expérience. Nous les avons contactés pour la taille de nos cyprès, le devis est arrivé rapidement et nous sommes réellement satisfaits.' },
+  { name: 'Lucas V.', date: 'juin 2026', text: "Je recommande vivement cette entreprise d'espaces verts !" },
+];
+const promises = ['Travail minutieux et chantier laissé propre', 'Devis clair, envoyé rapidement', 'Un bon rapport qualité-prix, de l’avis de nos clients'];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pierr'Environnement — Paysagiste à Blendecques (maquette)</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Maquette de site réalisée par DOLSTA pour Pierr'Environnement." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <!-- Bandeau : aperçu réalisé par DOLSTA -->
+    <div class="demo">
+      <span><strong>Aperçu</strong> · Maquette réalisée par DOLSTA pour Pierr'Environnement. Ce site n'est pas encore en ligne.</span>
+      <a href={proposition}>Voir la proposition →</a>
+    </div>
+
+    <div class="pe">
+      <!-- Header -->
+      <header class="wrap hdr">
+        <a href="#top" class="logo" aria-label="Pierr'Environnement, accueil">
+          <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={leaf}></path></svg></span>
+          <span class="logo-name">Pierr'Environnement</span>
+        </a>
+        <nav aria-label="Navigation principale" class="nav">
+          <a href="#services">Prestations</a>
+          <a href="#apropos">À propos</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="#contact" class="btn btn-dark btn-sm">Devis gratuit</a>
+      </header>
+
+      <!-- Hero -->
+      <section id="top" class="wrap hero">
+        <div class="hero-text">
+          <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={star}></path></svg>4,9/5 · 55 avis Google</span>
+          <h1 class="h1">Un jardin <span class="green">soigné</span>, toute l'année, sans y penser.</h1>
+          <p class="lead">Création, aménagement et entretien de vos espaces extérieurs à Blendecques et dans l'Audomarois. Particuliers et professionnels, depuis 2020.</p>
+          <div class="ctas">
+            <a href="#contact" class="btn btn-lime btn-arrow">Demander un devis gratuit <span class="arrow-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}></path></svg></span></a>
+            <a href="#services" class="btn btn-outline">Voir les prestations</a>
+          </div>
+        </div>
+        <div class="hero-media" aria-hidden="true">
+          <div class="layer-back"></div>
+          <div class="layer-front">
+            <svg class="leaf-big" width="380" height="380" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.7"><path d={leaf}></path></svg>
+            <svg class="leaf-small" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d={leaf}></path></svg>
+          </div>
+          <div class="badge">
+            <span class="badge-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={check}></path></svg></span>
+            <span><strong>Devis gratuit</strong><span>Réponse rapide</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Réassurance -->
+      <section aria-label="Nos garanties" class="wrap">
+        <div class="assur">
+          {assurances.map((a) => (
+            <div class="assur-item">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={a.icon}></path></svg>
+              <div><strong>{a.title}</strong><span>{a.text}</span></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Prestations -->
+      <section id="services" class="wrap section">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">// Nos prestations //</p>
+            <h2 class="h2">De la création à l'entretien, on s'occupe de tout.</h2>
+          </div>
+          <p class="sec-text">Un seul interlocuteur pour votre jardin, du premier coup de pelle à la tonte de chaque saison.</p>
+        </div>
+        <div class="grid-3">
+          {services.map((s) => (
+            <article class="card">
+              <span class="card-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={s.icon}></path></svg></span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <a href="#contact" class="card-link">Demander un devis →</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- À propos -->
+      <section id="apropos" class="wrap about">
+        <div class="about-media" aria-hidden="true">
+          <div class="about-frame">
+            <span class="initials">PR</span>
+          </div>
+          <div class="year"><strong>2020</strong><span>création de l'entreprise</span></div>
+        </div>
+        <div>
+          <p class="eyebrow">// À propos //</p>
+          <h2 class="h2">Un paysagiste passionné, <span class="green">près de chez vous</span>.</h2>
+          <p class="body">Pierre Regnier a créé Pierr'Environnement par passion pour le jardin. Avec son équipe, il intervient chez les particuliers comme chez les professionnels pour créer, aménager et entretenir des extérieurs propres, durables et faciles à vivre.</p>
+          <ul class="checks">
+            {promises.map((p) => (
+              <li><span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check}></path></svg></span>{p}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Étapes -->
+      <section class="wrap section">
+        <div class="center-head">
+          <p class="eyebrow">// Comment ça se passe //</p>
+          <h2 class="h2">Votre projet en 4 étapes</h2>
+        </div>
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li>
+              <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- Avis -->
+      <section id="avis" class="wrap section section-top0">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">// Ils nous font confiance //</p>
+            <h2 class="h2">Ce que disent nos clients</h2>
+          </div>
+          <dl class="stats">
+            <div><dt>note Google</dt><dd>4,9</dd></div>
+            <div><dt>avis clients</dt><dd>55</dd></div>
+            <div><dt>abonnés Facebook</dt><dd>1,6k</dd></div>
+          </dl>
+        </div>
+        <div class="grid-3">
+          {reviews.map((r) => (
+            <figure class="card review">
+              <span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
+              <blockquote>« {r.text} »</blockquote>
+              <figcaption>
+                <span class="avatar" aria-hidden="true">{r.name[0]}</span>
+                <span><strong>{r.name}</strong><span>Avis Google · {r.date}</span></span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="wrap contact-wrap">
+        <div class="contact">
+          <div>
+            <p class="eyebrow eyebrow-lime">// Contact //</p>
+            <h2 class="h2">Parlons de votre jardin.</h2>
+            <p class="body-light">Décrivez votre projet, Pierre vous rappelle pour fixer une visite et vous envoyer un devis gratuit.</p>
+            <dl class="coords">
+              <div><dt>Téléphone</dt><dd><span class="masked" aria-label="Numéro masqué dans la maquette">06 1<span class="blur" aria-hidden="true">0 00 00 00</span></span></dd></div>
+              <div><dt>Secteur</dt><dd>Blendecques, Saint-Omer et alentours (62)</dd></div>
+              <div><dt>Devis</dt><dd>Gratuit et sans engagement</dd></div>
+            </dl>
+          </div>
+          <form id="pe-form" class="form">
+            <label>Nom<input type="text" placeholder="Votre nom" /></label>
+            <label>Téléphone<input type="tel" placeholder="06 00 00 00 00" /></label>
+            <label>Commune<input type="text" placeholder="Ex. Blendecques" /></label>
+            <label>Type de besoin<select><option>Entretien du jardin</option><option>Taille de haies</option><option>Création / aménagement</option><option>Gazon</option><option>Abattage / élagage</option><option>Allée, pierre, résine</option><option>Autre</option></select></label>
+            <label class="full">Votre projet<textarea rows="4" placeholder="Tonte, taille de haie, allée en moquette de pierre…"></textarea></label>
+            <button type="submit" class="btn btn-lime full">Envoyer ma demande</button>
+            <p id="pe-form-note" role="status" aria-live="polite" class="full note"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="wrap ftr">
+        <a href="#top" class="logo" aria-label="Pierr'Environnement, haut de page">
+          <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={leaf}></path></svg></span>
+          <span class="logo-name">Pierr'Environnement</span>
+        </a>
+        <p>Paysagiste à Blendecques · Création et entretien d'espaces verts</p>
+        <span>© {new Date().getFullYear()} Pierr'Environnement · Mentions légales</span>
+      </footer>
+    </div>
+
+    <!-- Bouton flottant vers la proposition -->
+    <a href={proposition} class="float">Ce site vous plaît ? <strong>Voir l'offre</strong></a>
+
+    <script>
+      // Maquette : le formulaire n'envoie rien, il explique simplement qu'il sera branché à la mise en ligne.
+      const form = document.getElementById('pe-form');
+      const note = document.getElementById('pe-form-note');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (note) note.textContent = 'Démonstration : ce formulaire sera relié à votre boîte mail lors de la mise en ligne du site.';
+      });
+    </script>
+
+    <style is:global>
+      :root {
+        --ink: #17301f; --green: #2f6b2e; --green-2: #2f5a33; --lime: #c8e05a; --lime-soft: #e6edcf;
+        --cream: #f6f4ee; --line: #e4e1d6; --muted: #4a5a4f; --muted-dark: #bfcbbf; --sage: #dce4d3;
+        --display: Outfit, system-ui, sans-serif; --text: Inter, system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--cream); }
+      .pe { font-family: var(--text); color: var(--ink); background: var(--cream); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+      .pe a { color: inherit; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+      .section { padding-top: clamp(72px, 9vw, 110px); }
+      .section-top0 { padding-top: clamp(72px, 9vw, 110px); }
+      .green { color: var(--green); }
+
+      /* Typo */
+      .h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.04; letter-spacing: -0.03em; }
+      .h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -0.02em; }
+      .eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+      .eyebrow-lime { color: var(--lime); }
+      .lead { margin: 0; font-size: 18px; color: var(--muted); max-width: 520px; }
+      .body { margin: 20px 0 0; font-size: 17px; line-height: 1.7; color: var(--muted); }
+      .body-light { margin: 20px 0 0; font-size: 17px; color: var(--muted-dark); }
+
+      /* Boutons */
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-family: var(--text); font-weight: 600; font-size: 16px; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, filter .2s; }
+      .btn:hover { transform: translateY(-1px); }
+      .pe .btn-dark { background: var(--ink); color: #fff; }
+      .pe .btn-lime { background: var(--lime); color: var(--ink); }
+      .btn-lime:hover { filter: brightness(.95); }
+      .pe .btn-outline { border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
+      .btn-sm { min-height: 44px; padding: 0 20px; font-size: 15px; }
+      .btn-arrow { padding: 6px 6px 6px 24px; }
+      .arrow-dot { width: 40px; height: 40px; border-radius: 999px; background: var(--ink); color: var(--lime); display: inline-flex; align-items: center; justify-content: center; }
+
+      /* Header */
+      .hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+      .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+      .logo-mark { width: 40px; height: 40px; border-radius: 12px; background: var(--ink); color: var(--lime); display: inline-flex; align-items: center; justify-content: center; }
+      .logo-name { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+      .nav { display: flex; gap: 4px; padding: 6px; border: 1px solid #d9d6cb; border-radius: 999px; background: #fff; }
+      .nav a { padding: 8px 16px; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 500; }
+      .nav a:hover { background: var(--lime-soft); }
+
+      /* Hero */
+      .hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; padding-top: 40px; }
+      .hero-text { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+      .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--lime-soft); color: #2f4a1e; font-size: 13px; font-weight: 600; }
+      .pill svg { color: var(--green); }
+      .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero-media { position: relative; min-height: 500px; }
+      .layer-back { position: absolute; inset: 24px 0 0 24px; border-radius: 28px; background: var(--lime); }
+      .layer-front { position: absolute; inset: 0 24px 24px 0; border-radius: 28px; background: var(--green-2); overflow: hidden; color: #fff; }
+      .leaf-big { position: absolute; right: -50px; top: -30px; opacity: .2; }
+      .leaf-small { position: absolute; left: 40px; bottom: 50px; opacity: .14; transform: rotate(-30deg); }
+      .badge { position: absolute; left: -20px; bottom: 56px; display: flex; gap: 14px; align-items: center; padding: 18px 22px; border-radius: 20px; background: #fff; box-shadow: 0 12px 32px rgba(23,48,31,.14); }
+      .badge > span:last-child { display: flex; flex-direction: column; line-height: 1.35; }
+      .badge > span:last-child span { font-size: 13px; color: var(--muted); }
+      .badge-ic { width: 48px; height: 48px; border-radius: 14px; background: var(--lime-soft); color: var(--green); display: inline-flex; align-items: center; justify-content: center; }
+
+      /* Réassurance */
+      .assur { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 32px; border-radius: 24px; background: var(--ink); color: #fff; }
+      .assur-item { display: flex; gap: 14px; align-items: flex-start; }
+      .assur-item svg { flex-shrink: 0; color: var(--lime); }
+      .assur-item strong { display: block; font-size: 16px; }
+      .assur-item span { font-size: 14px; color: var(--muted-dark); }
+
+      /* Sections */
+      .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
+      .sec-head > div { max-width: 620px; }
+      .sec-text { margin: 0; max-width: 380px; color: var(--muted); }
+      .center-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+      .card { margin: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 22px; background: #fff; border: 1px solid var(--line); }
+      .card h3 { margin: 0; font-family: var(--display); font-size: 21px; font-weight: 600; }
+      .card p { margin: 0; font-size: 15px; color: var(--muted); }
+      .card-ic { width: 52px; height: 52px; border-radius: 16px; background: var(--lime-soft); color: var(--green); display: inline-flex; align-items: center; justify-content: center; }
+      .pe .card-link { margin-top: auto; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--green); }
+
+      /* À propos */
+      .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; padding-top: clamp(72px, 9vw, 110px); }
+      .about-media { position: relative; min-height: 440px; }
+      .about-frame { position: absolute; inset: 0 32px 32px 0; border-radius: 28px; background: var(--sage); display: flex; align-items: center; justify-content: center; }
+      .initials { font-family: var(--display); font-weight: 700; font-size: 120px; color: var(--green-2); opacity: .35; letter-spacing: -0.04em; }
+      .year { position: absolute; right: 0; bottom: 0; padding: 24px 28px; border-radius: 22px; background: var(--ink); color: #fff; }
+      .year strong { display: block; font-family: var(--display); font-size: 44px; line-height: 1; color: var(--lime); }
+      .year span { font-size: 14px; color: var(--muted-dark); }
+      .checks { margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+      .checks li { display: flex; gap: 12px; align-items: center; font-weight: 500; }
+      .check { flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; background: var(--lime); display: inline-flex; align-items: center; justify-content: center; }
+
+      /* Étapes */
+      .steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+      .steps li { display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 2px solid var(--ink); }
+      .step-n { font-family: var(--display); font-size: 56px; font-weight: 700; line-height: 1; color: #a9b3a4; letter-spacing: -0.03em; }
+      .steps h3 { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 600; }
+      .steps p { margin: 0; font-size: 15px; color: var(--muted); }
+
+      /* Avis */
+      .stats { margin: 0; display: flex; gap: 40px; }
+      .stats div { display: flex; flex-direction: column-reverse; }
+      .stats dd { margin: 0; font-family: var(--display); font-size: 48px; font-weight: 700; line-height: 1; color: var(--green); }
+      .stats dt { font-size: 14px; color: var(--muted); }
+      .stars { color: #b7790b; letter-spacing: 2px; font-size: 18px; }
+      .review blockquote { margin: 0; font-size: 16px; line-height: 1.65; }
+      .review figcaption { margin-top: auto; display: flex; align-items: center; gap: 12px; }
+      .review figcaption > span:last-child { display: flex; flex-direction: column; line-height: 1.35; }
+      .review figcaption > span:last-child span { font-size: 13px; color: #5e6b62; }
+      .avatar { width: 42px; height: 42px; border-radius: 999px; background: var(--ink); color: var(--lime); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+
+      /* Contact */
+      .contact-wrap { padding-top: clamp(72px, 9vw, 110px); }
+      .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; padding: clamp(28px, 5vw, 64px); border-radius: 32px; background: var(--ink); color: #fff; }
+      .coords { margin: 28px 0 0; display: flex; flex-direction: column; gap: 16px; }
+      .coords dt { font-size: 13px; color: var(--muted-dark); }
+      .coords dd { margin: 0; font-size: 17px; font-weight: 600; }
+      .masked { white-space: nowrap; }
+      .blur { filter: blur(5px); user-select: none; margin-left: 1px; }
+      .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 28px; border-radius: 24px; background: #fff; color: var(--ink); }
+      .form label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; }
+      .form input, .form select, .form textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 13px 16px; border: 1px solid #cfcbbe; border-radius: 14px; background: var(--cream); color: var(--ink); }
+      .form textarea { resize: vertical; }
+      .full { grid-column: 1 / -1; }
+      .note { margin: 0; font-size: 14px; color: var(--green); }
+
+      /* Footer */
+      .ftr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 56px; padding-bottom: 96px; font-size: 14px; color: var(--muted); }
+      .ftr p { margin: 0; }
+
+      /* Bandeau DOLSTA + bouton flottant */
+      .demo { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; padding: 10px 16px; background: #4c4cf0; color: #fff; font: 14px/1.4 Inter, system-ui, sans-serif; text-align: center; }
+      .demo a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+      .float { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: inline-flex; gap: 6px; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #4c4cf0; color: #fff; text-decoration: none; font: 15px Inter, system-ui, sans-serif; box-shadow: 0 12px 30px rgba(20,20,60,.35); }
+      .float:hover { filter: brightness(.92); }
+
+      /* Tablette */
+      @media (max-width: 960px) {
+        .nav { display: none; }
+        .hero, .about, .contact { grid-template-columns: 1fr; }
+        .hero-media { min-height: 380px; }
+        .assur { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .about-media { min-height: 340px; }
+      }
+      /* Mobile */
+      @media (max-width: 600px) {
+        .wrap { padding-left: 16px; padding-right: 16px; }
+        .hdr .btn-sm { display: none; }
+        .ctas .btn { width: 100%; }
+        .btn-arrow { justify-content: space-between; }
+        .hero-media { min-height: 300px; }
+        .badge { left: 12px; bottom: 40px; }
+        .assur, .grid-3, .steps { grid-template-columns: 1fr; }
+        .stats { gap: 28px; }
+        .stats dd { font-size: 40px; }
+        .form { grid-template-columns: 1fr; padding: 20px; }
+        .contact { border-radius: 24px; padding: 28px 20px; }
+        .float { left: 16px; right: 16px; justify-content: center; }
+      }
+    </style>
+  </body>
+</html>

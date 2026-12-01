@@ -33,6 +33,19 @@ export const propositions: Proposition[] = [
       mobile: '/propositions/martel-elec-mobile.webp',
     },
   },
+  {
+    slug: 'pierr-environnement',
+    business: "Pierr'Environnement",
+    trade: 'paysagiste',
+    city: 'Saint-Omer',
+    intro:
+      "Vos clients vous notent 4,9/5 sur Google, sur 55 avis : votre travail parle pour vous. Avec un site à votre image, vous gagnez en visibilité auprès de ceux qui ne vous connaissent pas encore et vous montrez tout ce que vous savez faire, de la tonte à l'allée en moquette de pierre. On vous l'a déjà préparé, à partir de votre fiche Google et de votre page Facebook : découvrez-le.",
+    siteUrl: '/pierr-environnement/',
+    preview: {
+      desktop: '/propositions/pierr-environnement-desktop.webp',
+      mobile: '/propositions/pierr-environnement-mobile.webp',
+    },
+  },
 ];
 
 // Offre commune à toutes les propositions

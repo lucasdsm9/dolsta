@@ -1,0 +1,147 @@
+---
+// Page privée (noindex, hors sitemap) : la signature mail DOLSTA à copier-coller
+// dans le webmail Zimbra, l'app Mail du Mac, Gmail…
+// Les images sont chargées depuis dolsta.fr : la signature ne s'affiche bien qu'une fois le site en ligne.
+import { site } from '../data/site';
+
+const name = 'Lucas';
+const role = 'Sites vitrines · Applications sur mesure · Référencement';
+const email = 'contact@dolsta.fr';
+const url = 'https://dolsta.fr';
+const logo = 'https://dolsta.fr/signature/dolsta-logo.png';
+const phone = site.phone; // 07 88 19 99 76
+const phoneHref = 'tel:+33' + phone.replace(/\s/g, '').slice(1);
+
+const font = "font-family: Arial, Helvetica, sans-serif;";
+const plain = `${name} – DOLSTA
+${role}
+${phone} · ${email}
+dolsta.fr · ${site.region}`;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Signature mail — DOLSTA</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      body { margin: 0; background: #fafafc; color: #2b2b30; font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+      main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+      h1 { font-size: 28px; margin: 0 0 8px; }
+      h2 { font-size: 18px; margin: 40px 0 12px; }
+      p.lead { margin: 0 0 28px; color: #4e4e57; }
+      .card { background: #fff; border: 1px solid #e6e6ec; border-radius: 20px; padding: 28px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+      button { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #4c4cf0; color: #fff; font: 500 15px system-ui, sans-serif; cursor: pointer; }
+      button.ghost { background: #fff; color: #2b2b30; border: 1px solid #d9d9e0; }
+      #status { min-height: 24px; margin: 12px 0 0; font-size: 14px; color: #1e7a4e; }
+      pre { margin: 0; padding: 16px; background: #fff; border: 1px solid #e6e6ec; border-radius: 14px; font: 14px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+      ol { padding-left: 20px; } li { margin-bottom: 6px; }
+      code { background: #f1f2f5; padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Signature mail DOLSTA</h1>
+      <p class="lead">Clique sur « Copier la signature », puis colle-la dans les réglages de signature de ta messagerie.</p>
+
+      <div class="card">
+        <!-- ═══ SIGNATURE (tableaux + styles en ligne : compatible avec toutes les messageries) ═══ -->
+        <div id="signature">
+          <table cellpadding="0" cellspacing="0" border="0" role="presentation" style={`${font} border-collapse: collapse; color: #2B2B30;`}>
+            <tr>
+              <td style="padding: 0 0 12px 0;">
+                <a href={url} style="text-decoration: none;"><img src={logo} alt="DOLSTA" width="150" height="17" style="display: block; border: 0; width: 150px; height: auto;" /></a>
+              </td>
+            </tr>
+            <tr>
+              <td style={`${font} font-size: 15px; line-height: 20px; font-weight: bold; color: #2B2B30; padding: 0;`}>{name}</td>
+            </tr>
+            <tr>
+              <td style={`${font} font-size: 13px; line-height: 19px; color: #4E4E57; padding: 2px 0 12px 0;`}>{role}</td>
+            </tr>
+            <tr>
+              <td style="padding: 0 0 12px 0;">
+                <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse: collapse;">
+                  <tr>
+                    <td width="28" height="3" style="width: 28px; height: 3px; background: #E8334A; font-size: 0; line-height: 0;">&nbsp;</td>
+                    <td width="14" height="3" style="width: 14px; height: 3px; background: #F7A9B8; font-size: 0; line-height: 0;">&nbsp;</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style={`${font} font-size: 13px; line-height: 21px; color: #2B2B30; padding: 0;`}>
+                <a href={phoneHref} style="color: #2B2B30; text-decoration: none;">{phone}</a>&nbsp;&nbsp;<span style="color: #B9B9C4;">|</span>&nbsp;&nbsp;<a href={`mailto:${email}`} style="color: #2B2B30; text-decoration: none;">{email}</a>
+              </td>
+            </tr>
+            <tr>
+              <td style={`${font} font-size: 13px; line-height: 21px; padding: 0 0 14px 0;`}>
+                <a href={url} style="color: #4C4CF0; text-decoration: none; font-weight: bold;">dolsta.fr</a>&nbsp;&nbsp;<span style="color: #B9B9C4;">|</span>&nbsp;&nbsp;<span style="color: #4E4E57;">{site.region}</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0;">
+                <a href={`${url}/#projets`} style={`${font} display: inline-block; font-size: 13px; line-height: 13px; font-weight: bold; color: #FFFFFF; background: #4C4CF0; text-decoration: none; padding: 9px 16px; border-radius: 999px;`}>Voir nos réalisations&nbsp;→</a>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <!-- ═══ FIN SIGNATURE ═══ -->
+
+        <div class="actions">
+          <button type="button" id="copy">Copier la signature</button>
+          <button type="button" class="ghost" id="copy-text">Copier la version texte</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <h2>Version texte (appli Gmail sur téléphone)</h2>
+      <pre id="plain">{plain}</pre>
+
+      <h2>Où la coller</h2>
+      <ol>
+        <li><strong>Webmail Zimbra (OVH)</strong> : Préférences › Signatures › Nouvelle signature › format <code>HTML</code> › colle › Enregistrer, puis choisis-la pour ton compte.</li>
+        <li><strong>App Mail du Mac</strong> : Mail › Réglages › Signatures › ton compte dolsta › <code>+</code> › colle. Décoche « Toujours utiliser ma police par défaut ».</li>
+        <li><strong>App Mail de l'iPhone</strong> : Réglages › Apps › Mail › Signature › colle la version texte (l'iPhone garde mal la mise en forme).</li>
+        <li><strong>Appli Gmail</strong> : Paramètres › ton compte › Signature mobile › colle la version texte.</li>
+      </ol>
+    </main>
+
+    <script>
+      const status = document.getElementById('status')!;
+      const sig = document.getElementById('signature')!;
+      const plain = document.getElementById('plain')!.textContent || '';
+
+      async function copyHtml() {
+        try {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              'text/html': new Blob([sig.innerHTML], { type: 'text/html' }),
+              'text/plain': new Blob([plain], { type: 'text/plain' }),
+            }),
+          ]);
+        } catch {
+          // Repli : sélection + copie classique
+          const range = document.createRange();
+          range.selectNodeContents(sig);
+          const sel = window.getSelection()!;
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand('copy');
+          sel.removeAllRanges();
+        }
+        status.textContent = 'Signature copiée : colle-la dans les réglages de ta messagerie.';
+      }
+
+      document.getElementById('copy')!.addEventListener('click', copyHtml);
+      document.getElementById('copy-text')!.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(plain);
+        status.textContent = 'Version texte copiée.';
+      });
+    </script>
+  </body>
+</html>

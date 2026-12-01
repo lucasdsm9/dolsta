@@ -9,7 +9,7 @@ const SITE_URL = process.env.SITE_URL || 'https://dolsta.fr';
 
 // Pages privées (propositions et maquettes de prospects) : jamais dans le sitemap.
 // Ajoute ici le chemin de chaque nouvelle maquette.
-const PRIVATE = ['/proposition/', '/martel-elec'];
+const PRIVATE = ['/proposition/', '/martel-elec', '/pierr-environnement', '/signature'];
 
 export default defineConfig({
   site: SITE_URL,
