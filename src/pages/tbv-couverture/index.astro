@@ -5,7 +5,8 @@
 //  qui indique clairement qu'il s'agit d'un aperçu réalisé par DOLSTA.
 //  Numéro de téléphone volontairement masqué (seuls les premiers chiffres),
 //  secteur réduit à « Thérouanne et alentours (62) », pas d'horaires.
-//  Pas encore de photos du client : visuels graphiques marqués « à remplacer ».
+//  Photos : celles de ses publications Facebook (basse définition, versions HD à demander au client).
+//  Logo : redessiné en SVG d'après son logo (fond blanc), sans l'email, le téléphone ni l'adresse qui y figurent.
 //  Les chantiers cités reprennent ses publications Facebook (oct. à nov. 2026).
 // ─────────────────────────────────────────────────────────────
 import '@fontsource/outfit/latin-500.css';
@@ -57,10 +58,10 @@ const services = [
 
 // Chantiers repris des publications Facebook de l'entreprise (textes réécrits, contenu identique).
 const chantiers = [
-  { date: 'Novembre 2026', place: null, title: 'Débord, gouttière et cheminée', text: 'Création d’un débord cache-moineau anthracite, pose d’une gouttière Rheinzink de 33, reprise des verbergues au ciment et entourage de cheminée.', tone: 'a' },
-  { date: 'Novembre 2026', place: 'Saint-Omer', title: 'Lucarne plomb et Cedral', text: 'Réfection de la devanture de lucarne en plomb, joues habillées en bardage Cedral C03.', tone: 'b' },
-  { date: 'Novembre 2026', place: null, title: 'Tôles translucides', text: 'Réfection des tôles translucides d’un bâtiment en Polyonda, épaisseur 6 mm.', tone: 'c' },
-  { date: 'Octobre 2026', place: null, title: 'Toit terrasse isolé', text: 'Toit terrasse isolé en 120 mm, étanchéité en ardoisé trois couches.', tone: 'd' },
+  { date: 'Novembre 2026', place: null, title: 'Débord, gouttière et cheminée', text: 'Création d’un débord cache-moineau anthracite, pose d’une gouttière Rheinzink de 33, reprise des verbergues au ciment et entourage de cheminée.', img: '/tbv-couverture/img/cache-moineau.webp', w: 261, h: 347, alt: 'Débord de toit avec cache-moineau anthracite sous une gouttière, maison en brique' },
+  { date: 'Novembre 2026', place: 'Saint-Omer', title: 'Lucarne plomb et Cedral', text: 'Réfection de la devanture de lucarne en plomb, joues habillées en bardage Cedral C03.', img: '/tbv-couverture/img/lucarne-cedral.webp', w: 462, h: 260, alt: 'Lucarne refaite, joues en bardage Cedral et devanture en plomb, sur un toit en tuiles à Saint-Omer' },
+  { date: 'Novembre 2026', place: null, title: 'Tôles translucides', text: 'Réfection des tôles translucides d’un bâtiment en Polyonda, épaisseur 6 mm.', img: '/tbv-couverture/img/toles-translucides.webp', w: 462, h: 260, alt: 'Intérieur d’un hangar éclairé par les nouvelles tôles translucides' },
+  { date: 'Octobre 2026', place: null, title: 'Toit terrasse isolé', text: 'Toit terrasse isolé en 120 mm, étanchéité en ardoisé trois couches.', img: '/tbv-couverture/img/toit-terrasse.webp', w: 462, h: 260, alt: 'Toit terrasse terminé, étanchéité en bitume ardoisé' },
 ];
 
 // Zone exacte à confirmer avec l'artisan (seuls Thérouanne et Saint-Omer sont attestés).
@@ -88,8 +89,7 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
       <!-- Header -->
       <header class="wrap hdr">
         <a href="#top" class="logo" aria-label="TBV Couverture, accueil">
-          <span class="logo-mark">TBV</span>
-          <span class="logo-name">Couverture</span>
+          <img class="logo-img" src="/tbv-couverture/img/logo.svg" width="1000" height="400" alt="SARL TBV Couverture" />
         </a>
         <nav aria-label="Navigation principale" class="nav">
           <a href="#prestations">Prestations</a>
@@ -114,7 +114,7 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
 
         <div class="hero-media">
           <div class="field-card">
-            <span class="placeholder-tag">Photo de chantier à remplacer</span>
+            <img class="fc-photo" src="/tbv-couverture/img/debord-gouttiere.webp" width="345" height="260" alt="Toiture en tuiles avec gouttière zinc neuve et débord anthracite, chantier de novembre 2026" fetchpriority="high" />
             <p class="fc-label">Dernier chantier · novembre 2026</p>
             <dl class="fc-spec">
               <div><dt>Débord</dt><dd>Cache-moineau anthracite</dd></div>
@@ -170,9 +170,7 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
           <div class="chantiers">
             {chantiers.map((c) => (
               <article class="chantier">
-                <div class={`ch-media tone-${c.tone}`} role="img" aria-label="Visuel provisoire, photo du chantier à remplacer">
-                  <span class="placeholder-tag">Photo à remplacer</span>
-                </div>
+                <img class="ch-media" src={c.img} width={c.w} height={c.h} alt={c.alt} loading="lazy" decoding="async" />
                 <div class="ch-body">
                   <p class="ch-meta">{c.date}{c.place && ` · ${c.place}`}</p>
                   <h3>{c.title}</h3>
@@ -242,8 +240,7 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
       <!-- Footer -->
       <footer class="wrap ftr">
         <a href="#top" class="logo" aria-label="TBV Couverture, haut de page">
-          <span class="logo-mark">TBV</span>
-          <span class="logo-name">Couverture</span>
+          <img class="logo-img" src="/tbv-couverture/img/logo.svg" width="1000" height="400" alt="SARL TBV Couverture" />
         </a>
         <p>Couvreur-zingueur à Thérouanne · RGE Qualibat</p>
         <span>© {new Date().getFullYear()} TBV Couverture · Mentions légales</span>
@@ -299,8 +296,7 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
       /* Header */
       .hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
       .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-      .logo-mark { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 10px; border-radius: 6px; background: var(--ink); color: var(--red); font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: .02em; }
-      .logo-name { font-family: var(--display); font-weight: 700; font-size: 19px; text-transform: uppercase; letter-spacing: .06em; }
+      .logo-img { display: block; height: 64px; width: auto; border-radius: 6px; }
       .nav { display: flex; gap: 28px; }
       .nav a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
       .nav a:hover { border-color: var(--red); }
@@ -319,14 +315,14 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
       .stat-band div:first-child dd { color: var(--red); }
       .stat-band dt { font-size: 14px; color: var(--muted); }
       @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-      .field-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; min-height: 480px; padding: 72px 36px 40px; border-radius: 6px; background: var(--slate); color: #fff; border-top: 4px solid var(--red); }
+      .field-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: 0 36px 36px; border-radius: 6px; overflow: hidden; background: var(--slate); color: #fff; border-top: 4px solid var(--red); }
+      .fc-photo { display: block; width: calc(100% + 72px); margin: 0 -36px 4px; aspect-ratio: 16 / 10; object-fit: cover; filter: saturate(.9) contrast(1.08); }
       .fc-label { margin: 0; font-size: 14px; font-weight: 600; color: #ff8a8d; letter-spacing: .04em; }
       .fc-spec { margin: 0; }
       .fc-spec div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #454b51; }
       .fc-spec dt { font-size: 14px; color: var(--muted-light); }
       .fc-spec dd { margin: 0; font-weight: 600; text-align: right; }
       .fc-fini { margin: 0; font-family: Outfit, system-ui, sans-serif; font-size: 56px; font-weight: 800; line-height: 1; color: #fff; }
-      .placeholder-tag { position: absolute; top: 14px; left: 14px; padding: 6px 10px; border-radius: 6px; background: rgba(20,20,20,.78); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
 
       /* Sections */
       .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
@@ -343,8 +339,7 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
       .dark-band { margin-top: clamp(72px, 9vw, 112px); padding-bottom: clamp(72px, 9vw, 112px); background: var(--ink); color: #fff; }
       .chantiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
       .chantier { display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; background: #1f1f1f; border: 1px solid #2d2d2d; }
-      .ch-media { position: relative; aspect-ratio: 4 / 3; }
-      .tone-a { background: #2b2f33; } .tone-b { background: #3a332d; } .tone-c { background: #33393e; } .tone-d { background: #2a2a2a; }
+      .ch-media { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: saturate(.9) contrast(1.08); }
       .ch-media { border-top: 3px solid var(--red); }
       .ch-body { display: flex; flex-direction: column; gap: 8px; padding: 20px; flex: 1; }
       .ch-meta { margin: 0; font-size: 13px; font-weight: 600; color: #ff6b6f; letter-spacing: .02em; }
@@ -416,7 +411,8 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
         .stat-band { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
         .stat-band div { padding-bottom: 20px; }
         .chantiers { grid-template-columns: 1fr; }
-        .field-card { min-height: 0; padding: 64px 20px 28px; }
+        .field-card { padding: 0 20px 24px; }
+        .fc-photo { width: calc(100% + 40px); margin: 0 -20px 4px; }
         .fc-fini { font-size: 44px; }
         .rge-card { flex-direction: column; gap: 20px; }
         .rge-seal { width: 88px; height: 88px; }
