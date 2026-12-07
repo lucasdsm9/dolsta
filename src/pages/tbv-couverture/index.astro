@@ -1,0 +1,446 @@
+---
+// ─────────────────────────────────────────────────────────────
+//  MAQUETTE proposée à TBV Couverture (prospect, couvreur à Thérouanne).
+//  Page non référencée (noindex, hors sitemap), avec un bandeau
+//  qui indique clairement qu'il s'agit d'un aperçu réalisé par DOLSTA.
+//  Numéro de téléphone volontairement masqué (seuls les premiers chiffres),
+//  secteur réduit à « Thérouanne et alentours (62) », pas d'horaires.
+//  Pas encore de photos du client : visuels graphiques marqués « à remplacer ».
+//  Les chantiers cités reprennent ses publications Facebook (oct.–nov. 2026).
+// ─────────────────────────────────────────────────────────────
+import '@fontsource/outfit/latin-500.css';
+import '@fontsource/outfit/latin-600.css';
+import '@fontsource/outfit/latin-700.css';
+import '@fontsource/outfit/latin-800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+
+const proposition = '/proposition/tbv-couverture';
+
+const arrow = 'M5 12h14M13 6l6 6-6 6';
+const check = 'M20 6 9 17l-5-5';
+const star = 'M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z';
+
+const services = [
+  {
+    title: 'Couverture et rives',
+    text: 'Tuiles, faîtage, verbergues reprises au ciment, entourage de cheminée. Une fuite\u00a0? On vient chercher d’où elle vient.',
+    icon: 'M2 12 12 4l10 8M5 10v10h14V10M15 4h3v4',
+  },
+  {
+    title: 'Gouttières zinc',
+    text: 'Pose de gouttières en zinc Rheinzink, développé de 33, avec les descentes.',
+    icon: 'M3 6h18M5 6v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6M17 11v9',
+  },
+  {
+    title: 'Débords et cache-moineaux',
+    text: 'Création de débords de toit et de cache-moineaux, en anthracite ou dans la teinte de vos menuiseries.',
+    icon: 'M2 10 12 3l10 7M4 10h16M6 10v3M10 10v3M14 10v3M18 10v3',
+  },
+  {
+    title: 'Bardage et lucarnes',
+    text: 'Joues de lucarne en bardage Cedral, devantures en plomb, habillage de pignons.',
+    icon: 'M4 4h16v16H4zM4 9h16M4 14h16M4 19h16',
+  },
+  {
+    title: 'Toits terrasses',
+    text: 'Isolation de 120 mm et étanchéité en bitume ardoisé trois couches. Qualifié RGE pour l’isolation par l’extérieur.',
+    icon: 'M3 16h18M5 16v4M19 16v4M3 12h18M7 12V8h10v4',
+  },
+  {
+    title: 'Hangars et bâtiments',
+    text: 'Remplacement de tôles, plaques translucides Polyonda 6 mm pour faire rentrer la lumière.',
+    icon: 'M3 21V9l9-6 9 6v12M3 13h18M8 21v-5h8v5',
+  },
+];
+
+// Chantiers repris des publications Facebook de l'entreprise (textes réécrits, contenu identique).
+const chantiers = [
+  { date: 'Novembre 2026', place: null, title: 'Débord, gouttière et cheminée', text: 'Création d’un débord cache-moineau anthracite, pose d’une gouttière Rheinzink de 33, reprise des verbergues au ciment et entourage de cheminée.', tone: 'a' },
+  { date: 'Novembre 2026', place: 'Saint-Omer', title: 'Lucarne plomb et Cedral', text: 'Réfection de la devanture de lucarne en plomb, joues habillées en bardage Cedral C03.', tone: 'b' },
+  { date: 'Novembre 2026', place: null, title: 'Tôles translucides', text: 'Réfection des tôles translucides d’un bâtiment en Polyonda, épaisseur 6 mm.', tone: 'c' },
+  { date: 'Octobre 2026', place: null, title: 'Toit terrasse isolé', text: 'Toit terrasse isolé en 120 mm, étanchéité en ardoisé trois couches.', tone: 'd' },
+];
+
+// Zone exacte à confirmer avec l'artisan (seuls Thérouanne et Saint-Omer sont attestés).
+const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbres', 'Fruges'];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TBV Couverture — Couvreur à Thérouanne (maquette)</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Maquette de site réalisée par DOLSTA pour TBV Couverture." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <!-- Bandeau : aperçu réalisé par DOLSTA -->
+    <div class="demo">
+      <span><strong>Aperçu</strong> · Maquette réalisée par DOLSTA pour TBV Couverture. Ce site n'est pas encore en ligne.</span>
+      <a href={proposition}>Voir la proposition →</a>
+    </div>
+
+    <div class="tbv">
+      <!-- Header -->
+      <header class="wrap hdr">
+        <a href="#top" class="logo" aria-label="TBV Couverture, accueil">
+          <span class="logo-mark">TBV</span>
+          <span class="logo-name">Couverture</span>
+        </a>
+        <nav aria-label="Navigation principale" class="nav">
+          <a href="#prestations">Prestations</a>
+          <a href="#chantiers">Chantiers</a>
+          <a href="#rge">RGE</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="#contact" class="btn btn-red btn-sm">Demander un devis</a>
+      </header>
+
+      <!-- Hero -->
+      <section id="top" class="wrap hero">
+        <div class="hero-text">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span>Couvreur-zingueur à Thérouanne · RGE Qualibat</p>
+          <h1 class="h1">Toiture, zinc, bardage.<br /><span class="red">Et à la fin&nbsp;: fini.</span></h1>
+          <p class="lead">Tuiles, gouttières, lucarnes, toits terrasses et hangars. On intervient à Thérouanne, à Saint-Omer et dans les villages autour.</p>
+          <div class="ctas">
+            <a href="#contact" class="btn btn-red btn-arrow">Demander un devis <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}></path></svg></a>
+            <a href="#chantiers" class="btn btn-outline">Voir les derniers chantiers</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>note Google</dt><dd>5,0<span>/5</span></dd></div>
+            <div><dt>avis clients</dt><dd>15</dd></div>
+            <div><dt>abonnés Facebook</dt><dd>929</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <div class="roof-art" role="img" aria-label="Visuel provisoire de toiture, à remplacer par une photo de chantier">
+            <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <pattern id="tiles" width="40" height="22" patternUnits="userSpaceOnUse">
+                  <rect width="40" height="22" fill="#2b2f33"></rect>
+                  <path d="M0 21.5h40M20 0v11M0 11h40M0 11v11M40 11v11" stroke="#3b4146" stroke-width="1.5"></path>
+                </pattern>
+                <clipPath id="roofclip"><path d="M-20 330 300 90 620 330V560H-20Z"></path></clipPath>
+              </defs>
+              <rect width="600" height="560" fill="#e9e4dc"></rect>
+              <circle cx="470" cy="120" r="70" fill="#f1d9cf"></circle>
+              <path d="M-20 330 300 90 620 330" fill="none" stroke="#141414" stroke-width="18" stroke-linejoin="round"></path>
+              <g clip-path="url(#roofclip)"><rect x="-20" y="80" width="640" height="480" fill="url(#tiles)"></rect></g>
+              <rect x="380" y="120" width="58" height="110" fill="#8d4a3a"></rect>
+              <rect x="372" y="112" width="74" height="14" fill="#141414"></rect>
+              <path d="M374 226h70" stroke="#a7afb5" stroke-width="10"></path>
+              <rect x="-20" y="340" width="640" height="14" fill="#a7afb5"></rect>
+              <path d="M548 354v206" stroke="#a7afb5" stroke-width="12"></path>
+            </svg>
+            <span class="placeholder-tag">Photo de chantier à remplacer</span>
+          </div>
+          <div class="badge">
+            <span class="badge-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={star}></path></svg></span>
+            <span><strong>5,0 sur Google</strong><span>15 avis, tous à 5 étoiles</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prestations -->
+      <section id="prestations" class="wrap section">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Ce qu'on fait</p>
+            <h2 class="h2">Du faîtage à la gouttière.</h2>
+          </div>
+          <p class="sec-text">Les travaux qu'on enchaîne toute l'année sur les toits de l'Audomarois. Vous ne trouvez pas le vôtre&nbsp;? Appelez, on vous dira.</p>
+        </div>
+        <div class="grid-3">
+          {services.map((s, i) => (
+            <article class="card">
+              <div class="card-top">
+                <span class="card-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={s.icon}></path></svg></span>
+                <span class="card-n">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Derniers chantiers -->
+      <section id="chantiers" class="section dark-band">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow eyebrow-light">Derniers chantiers</p>
+              <h2 class="h2">Chantier fini, photo publiée.</h2>
+            </div>
+            <p class="sec-text sec-text-light">On montre nos chantiers terminés sur Facebook. Voici les derniers.</p>
+          </div>
+          <div class="chantiers">
+            {chantiers.map((c) => (
+              <article class="chantier">
+                <div class={`ch-media tone-${c.tone}`} role="img" aria-label="Visuel provisoire, photo du chantier à remplacer">
+                  <span class="placeholder-tag">Photo à remplacer</span>
+                </div>
+                <div class="ch-body">
+                  <p class="ch-meta">{c.date}{c.place && ` · ${c.place}`}</p>
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                  <p class="ch-fini"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check}></path></svg>Fini</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- RGE -->
+      <section id="rge" class="wrap section rge">
+        <div class="rge-card">
+          <span class="rge-seal" aria-hidden="true"><strong>RGE</strong><span>Qualibat</span></span>
+          <div>
+            <p class="eyebrow">Qualification</p>
+            <h2 class="h2 h2-sm">Reconnu garant de l'environnement.</h2>
+            <p class="body">TBV Couverture est qualifiée RGE par Qualibat pour l'isolation des toitures terrasses et des toitures par l'extérieur. Cette qualification est demandée pour certaines aides à la rénovation énergétique : on en parle au moment du devis.</p>
+          </div>
+        </div>
+        <div class="zone">
+          <p class="eyebrow">Où on intervient</p>
+          <h2 class="h2 h2-sm">Thérouanne et alentours.</h2>
+          <ul class="villes">
+            {villes.map((v) => <li>{v}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Avis -->
+      <section aria-label="Avis clients" class="wrap section">
+        <div class="avis">
+          <div class="avis-score">
+            <span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
+            <strong>5,0</strong>
+            <span>sur Google</span>
+          </div>
+          <p class="avis-text">15 avis clients, et pas un en dessous de 5 étoiles. <span class="muted">Merci à nos clients. À bientôt.</span></p>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="wrap section">
+        <div class="contact">
+          <div>
+            <p class="eyebrow eyebrow-light">Contact</p>
+            <h2 class="h2">Un toit à refaire&nbsp;?<br />Une fuite&nbsp;?</h2>
+            <p class="body-light">Dites-nous ce qui se passe et où vous habitez. On vous rappelle pour en parler et vous faire un devis.</p>
+            <dl class="coords">
+              <div><dt>Téléphone</dt><dd><span class="masked" aria-label="Numéro masqué dans la maquette">06 2<span class="blur" aria-hidden="true">0 00 00 00</span></span></dd></div>
+              <div><dt>Secteur</dt><dd>Thérouanne et alentours (62)</dd></div>
+            </dl>
+          </div>
+          <form id="tbv-form" class="form">
+            <label>Nom<input type="text" placeholder="Votre nom" /></label>
+            <label>Téléphone<input type="tel" placeholder="06 00 00 00 00" /></label>
+            <label>Commune<input type="text" placeholder="Ex. Thérouanne" /></label>
+            <label>Travaux<select><option>Toiture, tuiles</option><option>Gouttières zinc</option><option>Débord, cache-moineau</option><option>Bardage, lucarne</option><option>Toit terrasse</option><option>Fuite</option><option>Hangar, tôles</option><option>Autre</option></select></label>
+            <label class="full">Votre demande<textarea rows="4" placeholder="Ex. gouttière qui fuit à l'arrière, maison des années 70…"></textarea></label>
+            <button type="submit" class="btn btn-red full">Envoyer ma demande</button>
+            <p id="tbv-form-note" role="status" aria-live="polite" class="full note"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="wrap ftr">
+        <a href="#top" class="logo" aria-label="TBV Couverture, haut de page">
+          <span class="logo-mark">TBV</span>
+          <span class="logo-name">Couverture</span>
+        </a>
+        <p>Couvreur-zingueur à Thérouanne · RGE Qualibat</p>
+        <span>© {new Date().getFullYear()} TBV Couverture · Mentions légales</span>
+      </footer>
+    </div>
+
+    <!-- Bouton flottant vers la proposition -->
+    <a href={proposition} class="float">Ce site vous plaît ? <strong>Voir l'offre</strong></a>
+
+    <script>
+      // Maquette : le formulaire n'envoie rien, il explique simplement qu'il sera branché à la mise en ligne.
+      const form = document.getElementById('tbv-form');
+      const note = document.getElementById('tbv-form-note');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (note) note.textContent = 'Démonstration : ce formulaire sera relié à votre boîte mail lors de la mise en ligne du site.';
+      });
+    </script>
+
+    <style is:global>
+      :root {
+        --ink: #141414; --red: #c8161d; --red-dark: #a51117; --slate: #2b2f33; --zinc: #a7afb5;
+        --paper: #f6f4f0; --sand: #e9e4dc; --line: #e2ddd4; --muted: #4f4a45; --muted-light: #b9b4ad;
+        --display: Outfit, system-ui, sans-serif; --text: Inter, system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); }
+      .tbv { font-family: var(--text); color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+      .tbv a { color: inherit; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+      .section { padding-top: clamp(72px, 9vw, 112px); }
+      .red { color: var(--red); }
+      .muted { color: var(--muted); }
+
+      /* Typo */
+      .h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(42px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
+      .h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+      .h2-sm { font-size: clamp(28px, 2.8vw, 36px); }
+      .eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+      .eyebrow-light { color: #ff6b6f; }
+      .lead { margin: 0; font-size: 19px; color: var(--muted); max-width: 520px; }
+      .body { margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: var(--muted); }
+      .body-light { margin: 20px 0 0; font-size: 17px; color: var(--muted-light); max-width: 460px; }
+
+      /* Boutons */
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 10px; font-family: var(--text); font-weight: 600; font-size: 16px; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, background-color .2s; }
+      .btn:hover { transform: translateY(-1px); }
+      .tbv .btn-red { background: var(--red); color: #fff; }
+      .tbv .btn-red:hover { background: var(--red-dark); }
+      .tbv .btn-outline { border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
+      .tbv .btn-outline:hover { background: var(--ink); color: #fff; }
+      .btn-sm { min-height: 44px; padding: 0 18px; font-size: 15px; }
+
+      /* Header */
+      .hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+      .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+      .logo-mark { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 10px; border-radius: 6px; background: var(--ink); color: var(--red); font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: .02em; }
+      .logo-name { font-family: var(--display); font-weight: 700; font-size: 19px; text-transform: uppercase; letter-spacing: .06em; }
+      .nav { display: flex; gap: 28px; }
+      .nav a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
+      .nav a:hover { border-color: var(--red); }
+
+      /* Hero */
+      .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding-top: 32px; }
+      .hero-text { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+      .kicker { margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+      .dot { width: 10px; height: 10px; border-radius: 2px; background: var(--red); transform: rotate(45deg); }
+      .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero-stats { margin: 8px 0 0; align-self: stretch; display: flex; gap: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+      .hero-stats div { display: flex; flex-direction: column-reverse; }
+      .hero-stats dd { margin: 0; font-family: var(--display); font-size: 36px; font-weight: 700; line-height: 1; }
+      .hero-stats dd span { font-size: 18px; color: var(--muted); }
+      .hero-stats dt { font-size: 14px; color: var(--muted); margin-top: 6px; }
+      .hero-media { position: relative; }
+      .roof-art { position: relative; aspect-ratio: 600 / 560; border-radius: 18px; overflow: hidden; background: var(--sand); }
+      .roof-art svg { display: block; width: 100%; height: 100%; }
+      .placeholder-tag { position: absolute; top: 14px; left: 14px; padding: 6px 10px; border-radius: 6px; background: rgba(20,20,20,.78); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+      .badge { position: absolute; left: -24px; bottom: 32px; display: flex; gap: 12px; align-items: center; padding: 14px 18px; border-radius: 14px; background: #fff; box-shadow: 0 14px 34px rgba(20,20,20,.16); }
+      .badge > span:last-child { display: flex; flex-direction: column; line-height: 1.35; }
+      .badge > span:last-child span { font-size: 13px; color: var(--muted); }
+      .badge-ic { width: 44px; height: 44px; border-radius: 10px; background: #fbe7e7; color: var(--red); display: inline-flex; align-items: center; justify-content: center; }
+
+      /* Sections */
+      .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
+      .sec-head > div { max-width: 640px; }
+      .sec-text { margin: 0; max-width: 400px; color: var(--muted); }
+      .sec-text-light { color: var(--muted-light); }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+      .card { display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 16px; background: #fff; border: 1px solid var(--line); transition: border-color .2s; }
+      .card:hover { border-color: var(--ink); }
+      .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+      .card-ic { width: 52px; height: 52px; border-radius: 12px; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+      .card-n { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--red); }
+      .card h3 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+      .card p { margin: 0; font-size: 15px; color: var(--muted); }
+
+      /* Chantiers */
+      .dark-band { margin-top: clamp(72px, 9vw, 112px); padding-bottom: clamp(72px, 9vw, 112px); background: var(--ink); color: #fff; }
+      .chantiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+      .chantier { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: #1f1f1f; border: 1px solid #2d2d2d; }
+      .ch-media { position: relative; aspect-ratio: 4 / 3; }
+      .tone-a { background: repeating-linear-gradient(135deg, #2b2f33 0 22px, #353a3f 22px 24px); }
+      .tone-b { background: repeating-linear-gradient(90deg, #6b5e52 0 18px, #5f5348 18px 20px); }
+      .tone-c { background: repeating-linear-gradient(90deg, #8e979d 0 26px, #c9d0d4 26px 44px); }
+      .tone-d { background: radial-gradient(circle at 30% 40%, #3a3a3a 0 2px, transparent 3px) 0 0/14px 14px, #2a2a2a; }
+      .ch-body { display: flex; flex-direction: column; gap: 8px; padding: 20px; flex: 1; }
+      .ch-meta { margin: 0; font-size: 13px; font-weight: 600; color: #ff6b6f; letter-spacing: .02em; }
+      .ch-body h3 { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 700; }
+      .ch-body p { margin: 0; font-size: 15px; color: var(--muted-light); }
+      .tbv .ch-fini { margin-top: auto; padding-top: 8px; display: inline-flex; gap: 6px; align-items: center; color: #fff; font-weight: 600; }
+      .ch-fini svg { color: #ff6b6f; }
+
+      /* RGE + zone */
+      .rge { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+      .rge-card, .zone { padding: clamp(28px, 4vw, 44px); border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+      .rge-card { display: flex; gap: 32px; align-items: flex-start; }
+      .rge-seal { flex-shrink: 0; width: 112px; height: 112px; border-radius: 999px; border: 3px solid var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .rge-seal strong { font-family: var(--display); font-size: 32px; line-height: 1; }
+      .rge-seal span { font-size: 13px; font-weight: 600; color: var(--red); margin-top: 4px; }
+      .villes { margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+      .villes li { padding: 8px 14px; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); font-size: 15px; font-weight: 500; }
+      .villes li:first-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+      /* Avis */
+      .avis { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; padding: clamp(28px, 4vw, 48px) 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+      .avis-score { display: flex; flex-direction: column; }
+      .avis-score strong { font-family: var(--display); font-size: 84px; font-weight: 800; line-height: .95; letter-spacing: -0.04em; }
+      .avis-score > span:last-child { font-size: 15px; color: var(--muted); }
+      .stars { color: #b7790b; letter-spacing: 3px; font-size: 20px; }
+      .avis-text { margin: 0; flex: 1; min-width: 260px; font-family: var(--display); font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+
+      /* Contact */
+      .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; padding: clamp(28px, 5vw, 64px); border-radius: 22px; background: var(--ink); color: #fff; }
+      .coords { margin: 28px 0 0; display: flex; flex-direction: column; gap: 16px; }
+      .coords dt { font-size: 13px; color: var(--muted-light); }
+      .coords dd { margin: 0; font-size: 18px; font-weight: 600; }
+      .masked { white-space: nowrap; }
+      .blur { filter: blur(5px); user-select: none; margin-left: 1px; }
+      .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 28px; border-radius: 16px; background: #fff; color: var(--ink); }
+      .form label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; }
+      .form input, .form select, .form textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 13px 14px; border: 1px solid #cdc7bd; border-radius: 10px; background: var(--paper); color: var(--ink); }
+      .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+      .form textarea { resize: vertical; }
+      .full { grid-column: 1 / -1; }
+      .note { margin: 0; font-size: 14px; color: var(--red-dark); }
+
+      /* Footer */
+      .ftr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 56px; padding-bottom: 96px; font-size: 14px; color: var(--muted); }
+      .ftr p { margin: 0; }
+
+      /* Bandeau DOLSTA + bouton flottant */
+      .demo { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; padding: 10px 16px; background: #4c4cf0; color: #fff; font: 14px/1.4 Inter, system-ui, sans-serif; text-align: center; }
+      .demo a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+      .float { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: inline-flex; gap: 6px; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #4c4cf0; color: #fff; text-decoration: none; font: 15px Inter, system-ui, sans-serif; box-shadow: 0 12px 30px rgba(20,20,60,.35); }
+      .float:hover { filter: brightness(.92); }
+
+      @media (prefers-reduced-motion: reduce) { .btn, .card { transition: none; } .btn:hover { transform: none; } }
+
+      /* Tablette */
+      @media (max-width: 1080px) {
+        .chantiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 960px) {
+        .nav { display: none; }
+        .hero, .contact, .rge { grid-template-columns: 1fr; }
+        .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .badge { left: 16px; }
+      }
+      /* Mobile */
+      @media (max-width: 600px) {
+        .wrap { padding-left: 16px; padding-right: 16px; }
+        .hdr .btn-sm { display: none; }
+        .ctas .btn { width: 100%; }
+        .hero-stats { gap: 24px; }
+        .hero-stats dd { font-size: 30px; }
+        .grid-3, .chantiers { grid-template-columns: 1fr; }
+        .rge-card { flex-direction: column; gap: 20px; }
+        .rge-seal { width: 88px; height: 88px; }
+        .rge-seal strong { font-size: 26px; }
+        .avis-score strong { font-size: 68px; }
+        .form { grid-template-columns: 1fr; padding: 20px; }
+        .contact { border-radius: 18px; padding: 28px 20px; }
+        .float { left: 16px; right: 16px; justify-content: center; }
+      }
+    </style>
+  </body>
+</html>

@@ -46,6 +46,19 @@ export const propositions: Proposition[] = [
       mobile: '/propositions/pierr-environnement-mobile.webp',
     },
   },
+  {
+    slug: 'tbv-couverture',
+    business: 'TBV Couverture',
+    trade: 'couvreur',
+    city: 'Thérouanne',
+    intro:
+      "Vos clients vous notent 5,0/5 sur Google, et vous montrez vos chantiers finis sur Facebook : votre travail parle pour vous. Avec un site à votre image, ceux qui cherchent un couvreur près de chez eux vous trouvent, voient vos gouttières zinc, vos lucarnes et vos toits terrasses, et savent que vous êtes RGE. On vous l'a déjà préparé, à partir de votre page Facebook et de votre fiche Google : découvrez-le.",
+    siteUrl: '/tbv-couverture/',
+    preview: {
+      desktop: '/propositions/tbv-couverture-desktop.webp',
+      mobile: '/propositions/tbv-couverture-mobile.webp',
+    },
+  },
 ];
 
 // Offre commune à toutes les propositions
