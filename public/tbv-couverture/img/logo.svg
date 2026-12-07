@@ -1,22 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-label="SARL TBV Couverture">
-  <rect width="1000" height="400" fill="#fff"/>
-  <!-- Pans rouges sous les toits -->
-  <path d="M232 142 505 54 505 92 318 205Z" fill="#7b1e1e"/>
-  <path d="M778 142 505 54 505 92 692 205Z" fill="#7b1e1e"/>
-  <!-- Toits (trait noir) -->
-  <path d="M60 238 202 130 318 214 505 42 692 214 808 130 950 238" fill="none" stroke="#1d1d1b" stroke-width="30" stroke-linejoin="miter" stroke-linecap="square"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 420" role="img" aria-label="SARL TBV Couverture">
+  <rect width="1020" height="420" fill="#fff"/>
+  <!-- Pans bordeaux entre les petits toits et le toit central, séparés des traits noirs par un liseré blanc -->
+  <polygon points="235,110 328,181 463,50" fill="#7b1e1e"/>
+  <polygon points="785,110 692,181 557,50" fill="#7b1e1e"/>
+  <!-- Toits -->
+  <path d="M58 245 205 118 330 212 510 38 690 212 815 118 962 245" fill="none" stroke="#1d1d1b" stroke-width="30" stroke-linejoin="miter" stroke-miterlimit="10"/>
   <!-- Cheminées -->
-  <path d="M95 170v52M915 170v52" stroke="#1d1d1b" stroke-width="22"/>
+  <path d="M95 168v50M925 168v50" stroke="#1d1d1b" stroke-width="22"/>
   <!-- Fenêtres -->
   <g fill="#1d1d1b">
-    <path d="M478 205v-40a27 27 0 0 1 54 0v40Z"/>
-    <rect x="182" y="190" width="30" height="26" rx="2"/>
-    <rect x="798" y="190" width="30" height="26" rx="2"/>
+    <path d="M483 208v-42a27 27 0 0 1 54 0v42Z"/>
+    <rect x="183" y="192" width="30" height="26" rx="2"/>
+    <rect x="807" y="192" width="30" height="26" rx="2"/>
   </g>
-  <g stroke="#fff" stroke-width="5">
-    <path d="M505 140v65M478 172h54M197 190v26M182 203h30M813 190v26M798 203h30"/>
-  </g>
+  <path d="M510 140v68M483 178h54M198 192v26M183 205h30M822 192v26M807 205h30" stroke="#fff" stroke-width="5"/>
   <!-- Texte -->
-  <text x="505" y="285" text-anchor="middle" font-family="Outfit, 'Arial Black', Arial, sans-serif" font-weight="700" font-size="40" fill="#1d1d1b">SARL</text>
-  <text x="505" y="362" text-anchor="middle" font-family="Outfit, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="84" letter-spacing="3" fill="#7b1e1e">TBV COUVERTURE</text>
+  <text x="510" y="290" text-anchor="middle" font-family="'Open Sans', Arial, sans-serif" font-weight="700" font-size="40" fill="#1d1d1b">SARL</text>
+  <text x="510" y="366" text-anchor="middle" font-family="'Open Sans', Arial, sans-serif" font-weight="800" font-size="84" letter-spacing="3" fill="#7b1e1e">TBV COUVERTURE</text>
+  <!-- Filet avec petit fronton -->
+  <path d="M100 398h820" stroke="#7b1e1e" stroke-width="4"/>
+  <path d="M488 398 510 382 532 398Z" fill="#7b1e1e"/>
 </svg>
