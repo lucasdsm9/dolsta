@@ -59,6 +59,19 @@ export const propositions: Proposition[] = [
       mobile: '/propositions/tbv-couverture-mobile.webp',
     },
   },
+  {
+    slug: 'am-electricite',
+    business: 'AM Électricité',
+    trade: 'électricien',
+    city: 'Angers',
+    intro:
+      "Vos clients vous notent 5,0/5 sur Google, sur 25 avis : votre travail parle pour vous. Avec un site à votre image, ceux qui cherchent un électricien ou une climatisation à Angers vous trouvent, voient vos réalisations et vous contactent directement. On vous l'a déjà préparé, à partir de votre page Facebook et de votre fiche Google : découvrez-le.",
+    siteUrl: '/am-electricite/',
+    preview: {
+      desktop: '/propositions/am-electricite-desktop.webp',
+      mobile: '/propositions/am-electricite-mobile.webp',
+    },
+  },
 ];
 
 // Offre commune à toutes les propositions
