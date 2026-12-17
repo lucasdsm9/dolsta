@@ -116,16 +116,11 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
         </div>
 
         <div class="hero-media">
-          <div class="field-card">
-            <img class="fc-photo" src="/tbv-couverture/img/debord-gouttiere.webp" width="345" height="260" alt="Toiture en tuiles avec gouttière zinc neuve et débord anthracite, chantier de novembre 2026" fetchpriority="high" />
-            <p class="fc-label">Dernier chantier · novembre 2026</p>
-            <dl class="fc-spec">
-              <div><dt>Débord</dt><dd>Cache-moineau anthracite</dd></div>
-              <div><dt>Gouttière</dt><dd>Zinc Rheinzink, dév. 33</dd></div>
-              <div><dt>Rives</dt><dd>Verbergues reprises au ciment</dd></div>
-              <div><dt>Cheminée</dt><dd>Entourage refait</dd></div>
-            </dl>
-            <p class="fc-fini">Fini.</p>
+          <div class="mosaic">
+            <img class="m-tall" src="/tbv-couverture/img/gouttiere-pignon.webp" width="261" height="347" alt="Gouttière zinc neuve le long d’une maison en brique" fetchpriority="high" />
+            <img class="m-a" src="/tbv-couverture/img/debord-gouttiere.webp" width="345" height="260" alt="Toiture en tuiles avec gouttière zinc et débord anthracite" />
+            <img class="m-b" src="/tbv-couverture/img/toles-toiture.webp" width="462" height="260" alt="Toiture de hangar avec les nouvelles plaques translucides" />
+            <p class="m-caption"><span>Novembre 2026</span>Photos de nos derniers chantiers</p>
           </div>
         </div>
       </section>
@@ -321,14 +316,11 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
       .stat-band div:first-child dd { color: var(--red); }
       .stat-band dt { font-size: 14px; color: var(--muted); }
       @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-      .field-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: 0 36px 36px; border-radius: 6px; overflow: hidden; background: var(--slate); color: #fff; border-top: 4px solid var(--red); }
-      .fc-photo { display: block; width: calc(100% + 72px); margin: 0 -36px 4px; aspect-ratio: 16 / 10; object-fit: cover; filter: saturate(.9) contrast(1.08); }
-      .fc-label { margin: 0; font-size: 14px; font-weight: 600; color: #ff8a8d; letter-spacing: .04em; }
-      .fc-spec { margin: 0; }
-      .fc-spec div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #454b51; }
-      .fc-spec dt { font-size: 14px; color: var(--muted-light); }
-      .fc-spec dd { margin: 0; font-weight: 600; text-align: right; }
-      .fc-fini { margin: 0; font-family: Outfit, system-ui, sans-serif; font-size: 56px; font-weight: 800; line-height: 1; color: #fff; }
+      .mosaic { position: relative; display: grid; grid-template-columns: 1fr 1.25fr; grid-template-rows: 1fr 1fr; gap: 10px; height: 460px; }
+      .mosaic img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; filter: saturate(.9) contrast(1.08); }
+      .m-tall { grid-row: 1 / 3; border-top: 4px solid var(--red); }
+      .m-caption { position: absolute; left: -20px; bottom: 24px; margin: 0; display: flex; flex-direction: column; padding: 14px 18px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; box-shadow: 0 14px 30px rgba(20,20,20,.25); }
+      .m-caption span { font-size: 13px; color: #ff8a8d; font-weight: 600; }
 
       /* Sections */
       .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
@@ -417,9 +409,8 @@ const villes = ['Thérouanne', 'Saint-Omer', 'Aire-sur-la-Lys', 'Arques', 'Lumbr
         .stat-band { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
         .stat-band div { padding-bottom: 20px; }
         .chantiers { grid-template-columns: 1fr; }
-        .field-card { padding: 0 20px 24px; }
-        .fc-photo { width: calc(100% + 40px); margin: 0 -20px 4px; }
-        .fc-fini { font-size: 44px; }
+        .mosaic { height: 360px; gap: 8px; }
+        .m-caption { left: 12px; bottom: 12px; }
         .rge-card { flex-direction: column; gap: 20px; }
         .rge-seal { width: 88px; height: 88px; }
         .rge-seal strong { font-size: 26px; }
