@@ -3,3 +3,6 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# Fiches prospects (coordonnées privées) : jamais dans le dépôt public
+clients/
